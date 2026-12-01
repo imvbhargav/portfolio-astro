@@ -1,0 +1,19 @@
+---
+import HuntFragment from '../components/HuntFragment.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProjectAccordion from '../components/ProjectAccordion.svelte';
+import { loadProjects } from '../data/projects';
+import work from '../data/work.json';
+
+const projects = await loadProjects();
+---
+
+<SiteLayout page="work">
+  <section class="work-opening" aria-labelledby="work-title">
+    <div class="work-title">
+      <h1 id="work-title">{work.title} <span class="work-title-accent"><HuntFragment id="work" />{work.titleAccent}</span></h1>
+      <a class="text-link" href={work.repositories.href}>{work.repositories.label} <span aria-hidden="true">↗</span></a>
+    </div>
+    <ProjectAccordion {projects} labels={work.projectLabels} client:load />
+  </section>
+</SiteLayout>

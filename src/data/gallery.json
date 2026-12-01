@@ -1,0 +1,108 @@
+{
+  "label": "Gallery",
+  "description": "A collection of landscapes and architectural details, from fog in the pines to light cutting across a stairwell.",
+  "closeLabel": "Close photo",
+  "icons": {
+    "about": "Aperture",
+    "work": "Viewfinder",
+    "contact": "Camera"
+  },
+  "images": [
+    {
+      "label": "Golden hour in the Alps",
+      "alt": "A mountain village and fields in golden evening light",
+      "credit": "Johannes Plenio",
+      "source": "https://unsplash.com/photos/_nMbv6kLztA",
+      "src": "https://images.unsplash.com/photo-1496350544315-8adad037d619",
+      "description": "Low evening light catches the fields and rooftops of an Alpine village."
+    },
+    {
+      "label": "Queenstown at dusk",
+      "alt": "Forested slopes and mountains around Queenstown at dusk",
+      "credit": "Sam Ferrara",
+      "source": "https://unsplash.com/photos/Sznj1TxAt0s",
+      "src": "https://images.unsplash.com/photo-1515253798720-22ee8c9e9f97",
+      "description": "Queenstown’s forested slopes fall into shadow as the last light lingers over the mountains."
+    },
+    {
+      "label": "Windswept valley",
+      "alt": "Layers of forested hills in a misty valley",
+      "credit": "Urban Vintage",
+      "source": "https://unsplash.com/photos/o0RZkkL072U",
+      "src": "https://images.unsplash.com/photo-1414146782248-462e06300dbf",
+      "description": "Mist softens each successive ridge until the hills fade into the distance."
+    },
+    {
+      "label": "Where mountains meet the sea",
+      "alt": "A mountain range descending toward the sea in New Zealand",
+      "credit": "NIR HIMI",
+      "source": "https://unsplash.com/photos/0Ahd_J-dOHA",
+      "src": "https://images.unsplash.com/photo-1741619227206-c43fdab626ce",
+      "description": "In New Zealand, the folds of a mountain range lead the eye down to the sea."
+    },
+    {
+      "label": "Snow line",
+      "alt": "Evergreens beneath a snowy mountain range",
+      "credit": "Daniel Day Media",
+      "source": "https://unsplash.com/photos/OkVDIxQKT2g",
+      "src": "https://images.unsplash.com/photo-1710885847947-7b9626b4ea06",
+      "description": "A dark row of evergreens marks the edge of a pale, snow-covered range."
+    },
+    {
+      "label": "Ocean and rock",
+      "alt": "An overhead view of surf and rocks in Maroochydore, Australia",
+      "credit": "Dillon Hunt",
+      "source": "https://unsplash.com/photos/zQLd8RXbenw",
+      "src": "https://images.unsplash.com/photo-1685707912391-1c95a6ea539b",
+      "description": "Seen from above, surf threads its way around the rocks at Maroochydore."
+    },
+    {
+      "label": "Spiral in shadow",
+      "alt": "A spiral staircase in dramatic light and shadow",
+      "credit": "KC Shum",
+      "source": "https://unsplash.com/photos/K1UYAUOfbKE",
+      "src": "https://images.unsplash.com/photo-1773797337465-ed0429366a8c",
+      "description": "A sliver of light picks out the curve of a staircase against deep shadow."
+    },
+    {
+      "label": "A coast on film",
+      "alt": "Waves breaking along a rocky shoreline",
+      "credit": "Christopher Stites",
+      "source": "https://unsplash.com/photos/LfgOlvXhZvs",
+      "src": "https://images.unsplash.com/photo-1760570317569-4a2b1eddf174",
+      "description": "Fine film grain softens the white water breaking against the rocky coast."
+    },
+    {
+      "label": "Lines of surf",
+      "alt": "Turquoise waves and white foam rolling onto a sandy beach",
+      "credit": "Hameen Reynolds",
+      "source": "https://unsplash.com/photos/zWFa7mlQAYk",
+      "src": "https://images.unsplash.com/photo-1744648617182-519c4bf39e30",
+      "description": "Parallel bands of turquoise and white trace the edge of a sandy beach."
+    },
+    {
+      "label": "Rainy day waterfall",
+      "alt": "A waterfall and dark pines in heavy mist",
+      "credit": "Matt Jones",
+      "source": "https://unsplash.com/photos/HuUzq6Jn8Lw",
+      "src": "https://images.unsplash.com/photo-1484680282823-1c19c1e21d50",
+      "description": "A waterfall cuts through the mist, with dark pines barely visible around it."
+    },
+    {
+      "label": "Pines in fog",
+      "alt": "Pine trees receding into fog",
+      "credit": "Clyde He",
+      "source": "https://unsplash.com/photos/TEND07a9xDg",
+      "src": "https://images.unsplash.com/photo-1545294477-c0a0b8033797",
+      "description": "The pines lose definition as they recede into the fog."
+    },
+    {
+      "label": "Stairs to the sky",
+      "alt": "A spiral staircase below a modern building at UC San Diego",
+      "credit": "K. K.",
+      "source": "https://unsplash.com/photos/6P1rcdZN4QU",
+      "src": "https://images.unsplash.com/photo-1756228807950-be79b95a1e60",
+      "description": "A spiral staircase at UC San Diego turns upward into a frame of modern architecture."
+    }
+  ]
+}

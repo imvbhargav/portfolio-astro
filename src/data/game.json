@@ -1,0 +1,49 @@
+{
+  "label": "Chairman and the Storm",
+  "description": "Follow a missing black cat into a castle beneath a darkening sky.",
+  "goal": "Follow Chairman’s voice to the roof and bring him home.",
+  "intro": [
+    "Chairman has been missing since yesterday. Aditya checks his favourite spot one more time.",
+    "Dark clouds roll over the village. Aditya hears a strange meow. Nobody else even looks up.",
+    "A dark column rises from a five-storey castle. Chairman cries out again, somewhere high above. Aditya draws his katana."
+  ],
+  "floorLines": [
+    "The gate gives way. The meow comes from upstairs.",
+    "Rain rattles the shutter. Behind it, a stairway climbs.",
+    "Chairman calls again. His voice is closer now.",
+    "The stairwell opens to the sky. Something is pouring into the cloud."
+  ],
+  "bosses": [
+    {
+      "name": "The Glass Keeper",
+      "weapon": "flame",
+      "cost": 7,
+      "hp": 28,
+      "color": "#72a9e8"
+    },
+    {
+      "name": "The Cinder Warden",
+      "weapon": "wave",
+      "cost": 10,
+      "hp": 42,
+      "color": "#ba514b"
+    },
+    {
+      "name": "The Violet Choir",
+      "weapon": "spark",
+      "cost": 14,
+      "hp": 56,
+      "color": "#9b6cce"
+    },
+    {
+      "name": "The Storm Above",
+      "weapon": "light",
+      "cost": 20,
+      "hp": 78,
+      "color": "#211c30"
+    }
+  ],
+  "endingTitle": "The sky opens",
+  "ending": "The last guard falls. Aditya lifts the latch, and Chairman steps out as though he owns the roof. The column above the castle unravels. The dark clouds part, and this time anyone nearby can hear Chairman meow.",
+  "checkpointText": "Lantern lit. Health restored."
+}

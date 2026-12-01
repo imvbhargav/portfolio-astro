@@ -1,0 +1,98 @@
+---
+import { ClientRouter, fade } from 'astro:transitions';
+import GalleryAccess from '../components/GalleryAccess.astro';
+import Navigation from '../components/Navigation.astro';
+import ResetProgress from '../components/ResetProgress.astro';
+import content from '../data/site.json';
+import { pages, paths, type Page } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  page: Page;
+}
+
+const { page } = Astro.props;
+const { label, description } = pages[page];
+const title = `${content.name} · ${label}`;
+const site = Astro.site ?? Astro.url;
+const canonical = new URL(paths[page], site);
+const social = page === 'gallery' || page === 'game' ? undefined : content.pages[page].social;
+const card = social && {
+  title: `${content.name} · ${social.titleLabel}`,
+  image: new URL(social.image, site),
+  imageAlt: social.imageAlt
+};
+---
+
+<!doctype html>
+<html lang={content.language} prefix="og: https://ogp.me/ns#" data-fullscreen-game={page === 'game' ? '' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111110" />
+    <meta name="color-scheme" content="dark" />
+    <style is:inline>html,body{background-color:#111110;color-scheme:dark}</style>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {card && (
+      <>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={content.name} />
+        <meta property="og:locale" content={content.social.locale} />
+        <meta property="og:title" content={card.title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={card.image} />
+        <meta property="og:image:type" content={content.social.imageType} />
+        <meta property="og:image:width" content={String(content.social.imageWidth)} />
+        <meta property="og:image:height" content={String(content.social.imageHeight)} />
+        <meta property="og:image:alt" content={card.imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:creator" content={content.social.creator} />
+        <meta name="twitter:title" content={card.title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={card.image} />
+        <meta name="twitter:image:alt" content={card.imageAlt} />
+      </>
+    )}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={content.favicon} type="image/png" sizes="64x64" />
+    <link rel="preload" href="/assets/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin />
+    {page === 'gallery' && <meta name="robots" content="noindex" />}
+    <GalleryAccess guard={page === 'gallery'} />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#main">{content.skipLinkLabel}</a>
+    {page !== 'game' && <Navigation page={page} />}
+    <main class="page" id="main" tabindex="-1" data-page={page} transition:name="portfolio-content" transition:animate={fade({ duration: '180ms' })}>
+      <slot />
+      {page !== 'game' && <footer class="site-footer">
+        <p>© {content.copyrightYear} {content.name}</p>
+        <div class="footer-actions">
+          <a class="footer-reset" href={paths.game} aria-label={pages.game.label} data-portrait-game hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 7h10a4 4 0 0 1 4 4v4a2 2 0 0 1-3.4 1.4L15 14H9l-2.6 2.4A2 2 0 0 1 3 15v-4a4 4 0 0 1 4-4Z" />
+              <path d="M8 9v4m-2-2h4m6 0h.01m2-1h.01" />
+            </svg>
+            <span class="footer-reset-tip" aria-hidden="true">{pages.game.label}</span>
+          </a>
+          <ResetProgress />
+        </div>
+      </footer>}
+    </main>
+  </body>
+</html>
+
+<script>
+  import { isPortraitRevealed, portraitRevealEvent } from '../data/portrait-access';
+
+  function syncGameShortcut(root: Document) {
+    const shortcut = root.querySelector<HTMLAnchorElement>('[data-portrait-game]');
+    if (shortcut) shortcut.hidden = !isPortraitRevealed();
+  }
+
+  syncGameShortcut(document);
+  document.addEventListener(portraitRevealEvent, () => syncGameShortcut(document));
+  document.addEventListener('astro:before-swap', ({ newDocument }) => syncGameShortcut(newDocument));
+</script>

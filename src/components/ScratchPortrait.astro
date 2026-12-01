@@ -1,0 +1,159 @@
+---
+import about from '../data/about.json';
+
+const { portrait, scratchPortrait } = about;
+---
+
+<scratch-portrait class="scratch-portrait">
+  <img class="scratch-photo" {...portrait} aria-hidden="true" decoding="async">
+  <img class="scratch-avatar" src={scratchPortrait.avatar} width="720" height="720" alt={scratchPortrait.avatarAlt} fetchpriority="high" decoding="async">
+  <button class="scratch-surface" type="button" aria-label={scratchPortrait.revealLabel} data-revealed-label={scratchPortrait.revealedLabel} hidden>
+    <canvas aria-hidden="true" width="512" height="512"></canvas>
+  </button>
+</scratch-portrait>
+
+<script>
+  import { isPortraitRevealed, revealPortrait } from '../data/portrait-access';
+
+  let scratchedCoating: ImageData | undefined;
+  document.addEventListener('astro:before-swap', ({ newDocument }) => {
+    if (!isPortraitRevealed()) return;
+    newDocument.querySelector('scratch-portrait')?.setAttribute('data-revealed', '');
+  });
+
+  class ScratchPortrait extends HTMLElement {
+    async connectedCallback() {
+      const avatar = this.querySelector<HTMLImageElement>('.scratch-avatar');
+      const photo = this.querySelector<HTMLImageElement>('.scratch-photo');
+      const surface = this.querySelector<HTMLButtonElement>('.scratch-surface');
+      const canvas = surface?.querySelector('canvas');
+      const context = canvas?.getContext('2d', { willReadFrequently: true });
+      if (!avatar || !photo || !surface || !canvas || !context) return;
+
+      if (isPortraitRevealed()) {
+        this.dataset.revealed = '';
+        avatar.hidden = true;
+        photo.removeAttribute('aria-hidden');
+        return;
+      }
+
+      if (scratchedCoating) {
+        context.putImageData(scratchedCoating, 0, 0);
+        this.dataset.scratching = '';
+      } else {
+        try {
+          await avatar.decode();
+        } catch {
+          avatar.hidden = true;
+          this.dataset.avatarUnavailable = '';
+          photo.removeAttribute('aria-hidden');
+          return;
+        }
+        if (!this.isConnected || !surface.hidden) return;
+        context.drawImage(avatar, 0, 0, canvas.width, canvas.height);
+      }
+
+      context.globalCompositeOperation = 'destination-out';
+      context.lineCap = 'round';
+      const brushRadius = canvas.width * .07;
+      let pointer: number | undefined;
+      let previous = { x: 0, y: 0 };
+
+      const point = (event: PointerEvent) => ({
+        x: event.offsetX * canvas.width / surface.clientWidth,
+        y: event.offsetY * canvas.height / surface.clientHeight
+      });
+
+      const reveal = () => {
+        scratchedCoating = undefined;
+        this.dataset.revealed = '';
+        photo.removeAttribute('aria-hidden');
+        surface.setAttribute('aria-label', surface.dataset.revealedLabel ?? '');
+        surface.setAttribute('aria-disabled', 'true');
+        surface.tabIndex = -1;
+        revealPortrait();
+      };
+
+      const scrape = (x: number, y: number, angle: number) => {
+        context.globalAlpha = 1;
+        context.beginPath();
+        for (let edge = 0; edge < 12; edge++) {
+          const direction = edge * Math.PI / 6;
+          const radius = brushRadius * (.65 + Math.random() * .4);
+          const edgeX = x + Math.cos(direction) * radius;
+          const edgeY = y + Math.sin(direction) * radius;
+          if (edge === 0) context.moveTo(edgeX, edgeY);
+          else context.lineTo(edgeX, edgeY);
+        }
+        context.closePath();
+        context.fill();
+
+        for (const side of [-1, 1]) {
+          const offset = side * brushRadius * (.82 + Math.random() * .35);
+          const startX = x - Math.sin(angle) * offset;
+          const startY = y + Math.cos(angle) * offset;
+          const length = brushRadius * (.15 + Math.random() * .5);
+          context.globalAlpha = .35 + Math.random() * .5;
+          context.lineWidth = 1 + Math.random() * 2;
+          context.beginPath();
+          context.moveTo(startX, startY);
+          context.lineTo(startX + Math.cos(angle) * length, startY + Math.sin(angle) * length);
+          context.stroke();
+        }
+        context.globalAlpha = 1;
+      };
+
+      const finish = (event: PointerEvent) => {
+        if (pointer !== event.pointerId) return;
+        pointer = undefined;
+        if ('revealed' in this.dataset) return;
+
+        const { width, height } = canvas;
+        scratchedCoating = context.getImageData(0, 0, width, height);
+        const pixels = scratchedCoating.data;
+        let cleared = 0;
+        for (let y = 4; y < height; y += 8) {
+          for (let x = 4; x < width; x += 8) {
+            if (pixels[(y * width + x) * 4 + 3] < 32) cleared++;
+          }
+        }
+        if (cleared >= (width / 8) * (height / 8) * .58) reveal();
+      };
+
+      surface.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0 || pointer !== undefined || 'revealed' in this.dataset) return;
+        pointer = event.pointerId;
+        surface.setPointerCapture(pointer);
+        this.dataset.scratching = '';
+        previous = point(event);
+        scrape(previous.x, previous.y, -Math.PI / 4);
+      });
+
+      surface.addEventListener('pointermove', (event) => {
+        if (pointer !== event.pointerId) return;
+        const next = point(event);
+        const dx = next.x - previous.x;
+        const dy = next.y - previous.y;
+        const angle = Math.atan2(dy, dx);
+        const steps = Math.ceil(Math.hypot(dx, dy) / 7);
+        for (let step = 1; step <= steps; step++) {
+          scrape(previous.x + dx * step / steps, previous.y + dy * step / steps, angle);
+        }
+        previous = next;
+      });
+
+      surface.addEventListener('pointerup', finish);
+      surface.addEventListener('lostpointercapture', finish);
+      surface.addEventListener('click', (event) => {
+        if (event.detail === 0 && !('revealed' in this.dataset)) reveal();
+      });
+
+      avatar.hidden = true;
+      surface.hidden = false;
+    }
+  }
+
+  if (!customElements.get('scratch-portrait')) {
+    customElements.define('scratch-portrait', ScratchPortrait);
+  }
+</script>

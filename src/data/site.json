@@ -1,0 +1,47 @@
+{
+  "name": "Bhargav V",
+  "location": "Karnataka, India",
+  "language": "en",
+  "copyrightYear": 2026,
+  "navigationLabel": "Portfolio",
+  "skipLinkLabel": "Skip to content",
+  "resetProgressLabel": "Reset portfolio progress",
+  "social": {
+    "locale": "en_IN",
+    "creator": "@imvbhargav",
+    "imageWidth": 1200,
+    "imageHeight": 630,
+    "imageType": "image/jpeg"
+  },
+  "favicon": "/assets/favicon.png",
+  "navigationAvatar": "/assets/portrait-small.webp",
+  "pages": {
+    "about": {
+      "label": "About",
+      "description": "Bhargav V is a full-stack engineer at WordWise Language Labs, building publishing tools and book commerce while exploring how stories and systems work.",
+      "social": {
+        "titleLabel": "Full-stack engineer",
+        "image": "/assets/social/about.jpg",
+        "imageAlt": "Bhargav V, full-stack engineer, beside his illustrated portrait in a lavender Polaroid frame."
+      }
+    },
+    "work": {
+      "label": "Work",
+      "description": "Selected work by Bhargav V, from the WordsMyth publishing platform to campus ordering, payments, and real-time video.",
+      "social": {
+        "titleLabel": "Selected work",
+        "image": "/assets/social/work.jpg",
+        "imageAlt": "Bhargav V’s selected work in publishing, payments, and real-time video, with his illustrated portrait."
+      }
+    },
+    "contact": {
+      "label": "Contact",
+      "description": "Get in touch with Bhargav V about product collaborations, full-stack development, or backend architecture.",
+      "social": {
+        "titleLabel": "Contact",
+        "image": "/assets/social/contact.jpg",
+        "imageAlt": "Contact Bhargav V for product-focused collaborations, with his illustrated portrait."
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "standfirst": "I like following a good story and figuring out how things work.",
+  "description": "I’m a full-stack engineer at WordWise Language Labs, where I build WordsMyth, a publishing platform, and Wordstore, a book marketplace. I started out working on Sage 300 ERP, and I still enjoy following a feature from the screen someone uses to the services and data behind it. Outside work, I keep an archive of essays, fiction, and recommendations. I’m open to building products with others and talking through hard backend problems.",
+  "workLinkLabel": "Explore my work",
+  "portrait": {
+    "src": "/assets/profile.webp",
+    "alt": "Portrait of Bhargav V",
+    "width": 433,
+    "height": 577
+  },
+  "scratchPortrait": {
+    "avatar": "/assets/portrait.webp",
+    "avatarAlt": "Illustrated avatar of Bhargav V",
+    "revealLabel": "Reveal Bhargav’s portrait",
+    "revealedLabel": "Portrait revealed",
+    "revealedCaption": "Full Stack Engineer at WordWise Language Labs",
+    "revealedStandfirst": "I like a good story, especially when there’s more beneath the surface.",
+    "revealedDescription": "At WordWise Language Labs, I build WordsMyth for people who publish and read, and Wordstore for people looking for their next book. I started in Sage 300 ERP, where I got used to tracing problems through the whole system. Away from work, I collect essays, fiction, and recommendations. I’m open to building products together and talking through tricky backend problems."
+  },
+  "experienceTitle": "Experience",
+  "experience": [
+    {
+      "company": "WordWise Language Labs",
+      "website": "https://wordwise.one/",
+      "logo": {
+        "src": "/assets/wordwise-logo.png",
+        "alt": "",
+        "width": 495,
+        "height": 172
+      },
+      "role": "Full Stack Engineer",
+      "description": "Building frontend features, backend services, and database integrations for WordsMyth and Wordstore.",
+      "dates": "Oct 2024 – Present"
+    },
+    {
+      "company": "MIMSYS Technologies",
+      "website": "https://www.mimsystech.com/",
+      "logo": {
+        "src": "/assets/mimsys-logo.png",
+        "alt": "",
+        "width": 165,
+        "height": 60
+      },
+      "role": "Junior Software Engineer",
+      "description": "Refactored ERP backend code, improved frontend load times, and helped junior engineers learn the Sage 300 stack.",
+      "dates": "Apr 2023 – Sep 2024"
+    }
+  ],
+  "backgroundLabel": "Technical background and education",
+  "tools": {
+    "title": "Tools I use",
+    "groups": [
+      {
+        "label": "Interfaces",
+        "items": [
+          "TypeScript",
+          "React",
+          "SvelteKit",
+          "Astro"
+        ]
+      },
+      {
+        "label": "Services",
+        "items": [
+          "Node.js",
+          "NestJS",
+          "Go",
+          "Django"
+        ]
+      },
+      {
+        "label": "Data & real time",
+        "items": [
+          "PostgreSQL",
+          "Drizzle",
+          "WebSockets",
+          "WebRTC"
+        ]
+      }
+    ]
+  },
+  "education": {
+    "title": "Education",
+    "degree": "Bachelor of Science",
+    "specialization": "Specialization in Computer Science",
+    "schoolAndDates": "Mangalore University · 2019–2022"
+  },
+  "writing": {
+    "label": "Writing",
+    "title": "Between Fragments",
+    "description": "My archive of essays, fiction, and recommendations.",
+    "link": {
+      "label": "Browse writings",
+      "href": "https://field-notes-cabinet.windymural8.chatgpt.site/"
+    }
+  }
+}

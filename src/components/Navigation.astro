@@ -1,0 +1,45 @@
+---
+import site from '../data/site.json';
+import { pages, paths, type Page } from '../data/site';
+
+interface Props {
+  page: Page;
+}
+
+const { page } = Astro.props;
+const keys: Page[] = ['about', 'work', 'contact', 'gallery'];
+---
+
+<nav class="rail" aria-label={site.navigationLabel}>
+  <div class="rail-pages" style={{ '--rail-index': keys.indexOf(page) }}>
+    <span class="rail-pill" aria-hidden="true"></span>
+    <div class="rail-icons">
+      {keys.map((key) => (
+        <a
+          class="rail-link"
+          href={paths[key]}
+          aria-label={pages[key].label}
+          aria-current={page === key ? 'page' : undefined}
+          hidden={key === 'gallery'}
+          data-gallery-link={key === 'gallery' ? '' : undefined}
+          data-astro-prefetch={key === 'gallery' ? undefined : 'hover'}
+        >
+          {key === 'about' ? (
+            <img class="rail-avatar" src={site.navigationAvatar} alt="" width="30" height="30" />
+          ) : (
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              {key === 'work' ? (
+                <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18m-11 0v2h4v-2" /></>
+              ) : key === 'gallery' ? (
+                <><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8" cy="9" r="1.5" /><path d="m3 17 5-4 4 3 4-5 5 5" /></>
+              ) : (
+                <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></>
+              )}
+            </svg>
+          )}
+          <span class="rail-tip" aria-hidden="true">{pages[key].label}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</nav>

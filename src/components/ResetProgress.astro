@@ -1,0 +1,50 @@
+---
+import site from '../data/site.json';
+---
+
+<reset-portfolio-progress>
+  <button type="button" class="footer-reset" aria-label={site.resetProgressLabel} hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 11a8 8 0 1 1 1.6 5.8M4 5v6h6" />
+    </svg>
+    <span class="footer-reset-tip" aria-hidden="true">{site.resetProgressLabel}</span>
+  </button>
+</reset-portfolio-progress>
+
+<script>
+  import { galleryStorageKey, gameStorageKey } from '../data/progress-keys';
+  import { portraitStorageKey } from '../data/portrait-access';
+  import { paths } from '../data/routes';
+
+  class ResetPortfolioProgress extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      if (!button?.hidden) return;
+
+      button.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(galleryStorageKey);
+          localStorage.removeItem(gameStorageKey);
+        } catch {
+          // Storage can be unavailable in restricted browsing contexts.
+        }
+        try {
+          sessionStorage.removeItem(portraitStorageKey);
+        } catch {
+          // Reloading still clears scratch progress held in memory.
+        }
+
+        if (document.querySelector('[data-page="gallery"]')) {
+          location.replace(paths.about);
+        } else {
+          location.reload();
+        }
+      });
+      button.hidden = false;
+    }
+  }
+
+  if (!customElements.get('reset-portfolio-progress')) {
+    customElements.define('reset-portfolio-progress', ResetPortfolioProgress);
+  }
+</script>

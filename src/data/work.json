@@ -1,0 +1,14 @@
+{
+  "title": "Selected",
+  "titleAccent": "work.",
+  "repositories": {
+    "label": "All repositories",
+    "href": "https://github.com/imvbhargav?tab=repositories"
+  },
+  "githubProfile": "https://github.com/imvbhargav",
+  "projectLabels": {
+    "technologies": "Technologies",
+    "source": "Source code",
+    "live": "Live site"
+  }
+}

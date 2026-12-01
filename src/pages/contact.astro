@@ -1,0 +1,52 @@
+---
+import HuntFragment from "../components/HuntFragment.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import contact from "../data/contact.json";
+import site from "../data/site.json";
+
+const emailHref = `mailto:${contact.email.address}`;
+---
+
+<SiteLayout page="contact">
+  <section class="contact-page" aria-labelledby="contact-title">
+    <p class="page-label">{site.pages.contact.label}</p>
+    <h1 id="contact-title">{contact.title}<span>{contact.titleAccent}</span></h1>
+    <p class="standfirst">{contact.standfirst}</p>
+    <p class="description">{contact.description}</p>
+
+    <div class="contact-grid">
+      <section class="contact-message" aria-labelledby="email-title">
+        <div class="contact-message-heading">
+          <h2 id="email-title">{contact.email.title}</h2>
+          <HuntFragment id="contact" />
+        </div>
+        <p>{contact.email.description}</p>
+        <div class="contact-email-row">
+          <a class="contact-address" href={emailHref}>{contact.email.address}</a>
+          <a class="contact-mail-icon" href={emailHref} aria-label={contact.email.buttonLabel}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+          </a>
+        </div>
+      </section>
+      <div class="contact-context">
+        <section class="contact-details" aria-labelledby="details-title">
+          <h2 id="details-title">{contact.detailsTitle}</h2>
+          <dl>
+            <div><dt>{contact.locationLabel}</dt><dd>{site.location}</dd></div>
+            {contact.details.map(({ label, value }) => (
+              <div><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+        </section>
+        <div class="contact-links">
+          {contact.links.map(({ href, label, description }) => (
+            <a class="contact-card" href={href}><strong>{label}</strong><span>{description}</span></a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

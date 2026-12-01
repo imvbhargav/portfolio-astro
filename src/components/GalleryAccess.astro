@@ -1,0 +1,78 @@
+---
+import { galleryFragments, galleryStorageKey } from '../data/gallery-access';
+import { paths } from '../data/site';
+
+interface Props {
+  guard: boolean;
+}
+
+const { guard } = Astro.props;
+const home = paths.about;
+---
+
+{guard && (
+  <script define:vars={{ galleryFragments, galleryStorageKey, home }} data-astro-rerun>
+    const saved = readProgress(galleryStorageKey);
+    if (galleryFragments.every((id) => saved.includes(id))) {
+      document.documentElement.dataset.galleryUnlocked = '';
+    } else {
+      location.replace(home);
+    }
+
+    function readProgress(key) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) ?? '[]');
+        return Array.isArray(saved) ? saved : [];
+      } catch {
+        return [];
+      }
+    }
+  </script>
+)}
+
+<script>
+  import { galleryFragments, galleryStorageKey, readGalleryFragments } from '../data/gallery-access';
+
+  function syncProgress(root = document, reveal = false) {
+    const found = readGalleryFragments(galleryStorageKey);
+    const unlocked = galleryFragments.every((id) => found.includes(id));
+    const count = galleryFragments.filter((id) => found.includes(id)).length;
+    root.documentElement.toggleAttribute('data-gallery-unlocked', unlocked);
+    const rail = root.querySelector<HTMLElement>('.rail-pages');
+    rail?.style.setProperty('--rail-finds', String(count));
+
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-hunt-fragment]')) {
+      button.hidden = false;
+      button.setAttribute('aria-pressed', String(found.includes(button.dataset.huntFragment ?? '')));
+    }
+
+    const link = root.querySelector<HTMLElement>('[data-gallery-link]');
+    if (link) {
+      if (reveal && unlocked && link.hidden) link.dataset.galleryArriving = '';
+      link.hidden = !unlocked;
+    }
+  }
+
+  document.addEventListener('astro:before-swap', (event) => syncProgress(event.newDocument));
+  document.addEventListener('astro:page-load', () => syncProgress());
+  window.addEventListener('storage', (event) => {
+    if (event.key === galleryStorageKey) syncProgress();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLButtonElement>('[data-hunt-fragment]');
+    const id = button?.dataset.huntFragment;
+    if (!button || !id || !galleryFragments.includes(id)) return;
+
+    const found = readGalleryFragments(galleryStorageKey);
+    if (found.includes(id)) return;
+    try {
+      localStorage.setItem(galleryStorageKey, JSON.stringify([...found, id]));
+    } catch {
+      return;
+    }
+    button.dataset.fragmentCollected = '';
+    syncProgress(document, true);
+  });
+</script>

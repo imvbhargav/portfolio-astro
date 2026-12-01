@@ -1,0 +1,52 @@
+{
+  "title": "Let’s talk",
+  "titleAccent": ".",
+  "standfirst": "Have a product or a hard engineering problem in mind?",
+  "description": "I’m a full-stack engineer at WordWise Language Labs and open to product-focused collaborations and conversations about backend architecture.",
+  "email": {
+    "address": "hellobhargavv@gmail.com",
+    "title": "Send me a note",
+    "description": "Tell me what you’re building, where you could use help, and any timing you have in mind.",
+    "buttonLabel": "Email me"
+  },
+  "detailsTitle": "Where to find me",
+  "locationLabel": "Based in",
+  "details": [
+    {
+      "label": "Time zone",
+      "value": "IST (UTC+5:30)"
+    }
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "href": "https://linkedin.com/in/imvbhargav",
+      "description": "Roles and collaborations"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/imvbhargav",
+      "description": "Code and open-source work"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/imvbhargav/",
+      "description": "@imvbhargav"
+    },
+    {
+      "label": "X / Twitter",
+      "href": "https://x.com/imvbhargav",
+      "description": "@imvbhargav"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@imvbhargav",
+      "description": "@imvbhargav"
+    },
+    {
+      "label": "Wordsmyth",
+      "href": "https://wordsmyth.online/u/imvbhargav",
+      "description": "@imvbhargav"
+    }
+  ]
+}

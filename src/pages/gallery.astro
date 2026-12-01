@@ -1,0 +1,138 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import gallery from '../data/gallery.json';
+
+function sizedImage(src: string, width: number) {
+  if (!src.startsWith('https://images.unsplash.com/')) return src;
+  const url = new URL(src);
+  url.searchParams.set('w', String(width));
+  url.searchParams.set('auto', 'format');
+  url.searchParams.set('q', '80');
+  return url.href;
+}
+---
+
+<SiteLayout page="gallery">
+  <gallery-viewer class="gallery-page">
+    <h1 id="gallery-title">{gallery.label}</h1>
+    <p class="gallery-intro">{gallery.description}</p>
+    <div class="gallery-masonry" aria-labelledby="gallery-title">
+      {gallery.images.map(({ label, alt, credit, source, src, description }, index) => (
+        <button
+          class="gallery-image"
+          type="button"
+          aria-label={label}
+          aria-description={description}
+          aria-haspopup="dialog"
+          data-photo={sizedImage(src, 1600)}
+          data-credit={credit}
+          data-description={description}
+          data-source={source}
+        >
+          <img
+            src={sizedImage(src, 640)}
+            srcset={src.startsWith('https://images.unsplash.com/') ? `${sizedImage(src, 360)} 360w, ${sizedImage(src, 640)} 640w, ${sizedImage(src, 900)} 900w` : undefined}
+            sizes="(max-width: 460px) 90vw, (max-width: 850px) 44vw, 340px"
+            alt={alt}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+          <span class="gallery-caption" aria-hidden="true">{label}</span>
+        </button>
+      ))}
+    </div>
+    <dialog class="gallery-dialog" aria-labelledby="gallery-photo-title" aria-describedby="gallery-photo-description">
+      <div class="gallery-dialog-content">
+        <form method="dialog">
+          <button class="gallery-close" aria-label={gallery.closeLabel} autofocus>×</button>
+        </form>
+        <img class="gallery-full" alt="" />
+        <div class="gallery-photo-credit">
+          <div>
+            <h2 id="gallery-photo-title"></h2>
+            <p id="gallery-photo-description"></p>
+          </div>
+          <a class="text-link"></a>
+        </div>
+      </div>
+    </dialog>
+  </gallery-viewer>
+</SiteLayout>
+
+<script>
+  class GalleryViewer extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector('dialog');
+      const image = this.querySelector<HTMLImageElement>('.gallery-full');
+      const title = this.querySelector('#gallery-photo-title');
+      const description = this.querySelector('#gallery-photo-description');
+      const credit = this.querySelector<HTMLAnchorElement>('.gallery-photo-credit a');
+      if (!dialog || !image || !title || !description || !credit) return;
+
+      let active: HTMLButtonElement | undefined;
+      let pending: HTMLImageElement | undefined;
+
+      this.addEventListener('click', async (event) => {
+        if (!(event.target instanceof Element)) return;
+        if (event.target === dialog) {
+          dialog.close();
+          return;
+        }
+
+        const tile = event.target.closest<HTMLButtonElement>('[data-photo]');
+        if (!tile?.dataset.photo || !tile.dataset.source || dialog.open) return;
+
+        const thumbnail = tile.querySelector('img');
+        if (!thumbnail) return;
+
+        const fullSize = new Image();
+        pending = fullSize;
+        fullSize.src = tile.dataset.photo;
+        let preview = thumbnail;
+        if (!preview.naturalWidth) {
+          try {
+            await fullSize.decode();
+          } catch {
+            return;
+          }
+          preview = fullSize;
+        }
+        if (pending !== fullSize || !this.isConnected) return;
+
+        active = tile;
+        tile.dataset.activePhoto = '';
+        dialog.style.setProperty('--photo-ratio', String(preview.naturalWidth / preview.naturalHeight));
+        image.alt = thumbnail.alt;
+        image.src = preview.currentSrc || preview.src;
+        title.textContent = tile.getAttribute('aria-label');
+        description.textContent = tile.dataset.description ?? '';
+        credit.href = tile.dataset.source;
+        credit.textContent = tile.dataset.credit ?? '';
+        dialog.showModal();
+
+        if (preview !== fullSize) {
+          try {
+            await fullSize.decode();
+            if (pending === fullSize && dialog.open) image.src = fullSize.src;
+          } catch {
+            // Keep the preview if the larger image cannot load.
+          }
+        }
+      });
+
+      dialog.addEventListener('close', () => {
+        pending = undefined;
+        image.removeAttribute('src');
+        if (active) {
+          delete active.dataset.activePhoto;
+          active.focus({ preventScroll: true });
+          active = undefined;
+        }
+      });
+    }
+  }
+
+  if (!customElements.get('gallery-viewer')) {
+    customElements.define('gallery-viewer', GalleryViewer);
+  }
+</script>
