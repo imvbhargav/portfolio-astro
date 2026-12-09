@@ -66,7 +66,7 @@ Keep commas between objects. To remove a contact link or project, delete its obj
 
 - **Gallery** unlocks when the photography symbol on each public page is clicked. The gallery uses responsive Unsplash images with photographer credits in the lightbox.
 - **Chairman and the Storm** appears as a footer shortcut when the About Polaroid is fully scratched. Keyboard users can focus the portrait and press Enter or Space to reveal it. The three illustrated story panels advance by clicking, tapping, or pressing Enter while the artwork is focused.
-- **Game controls** use A/D or the left/right arrows to move, Space/W/up to jump, and J/X to strike. On a touch screen, the D-pad handles movement and jumping, while B strikes. The question mark opens the controls and rules.
+- **Game controls** use A/D or the left/right arrows to move, Space/W/up to jump, and J/X to strike. On a touch screen, play in landscape and use the arrows to move, A to jump, and B to strike. The question mark opens the controls and rules.
 - **Progress** stays in the browser. Gallery and game progress use local storage. The completed Polaroid reveal lasts for the current tab session, and a partial scratch survives navigation within the tab. The footer reset clears all three. Gallery access is a browser-side Easter egg, and its static files are publicly served.
 
 ## Verify the production output

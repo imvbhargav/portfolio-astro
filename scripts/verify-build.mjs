@@ -76,7 +76,9 @@ assert.equal((galleryHtml.match(/class="gallery-image"/g) ?? []).length, gallery
 
 const gameHtml = await read(pages['/game/']);
 assert.ok(gameHtml.includes(`<title>${site.name} · ${game.label}</title>`));
-assert.match(gameHtml, /class="lanternline-secondary ending-link" href="\/"[^>]*>Back to portfolio/);
+assert.ok(gameHtml.includes(`class="lanternline-home" href="/" aria-label="Portfolio home"`));
+assert.ok(gameHtml.includes(`class="lanternline-avatar" src="${site.navigationAvatar}" alt=""`));
+assert.doesNotMatch(gameHtml, /Back to portfolio/);
 for (const control of ['left', 'right', 'jump', 'attack']) {
   assert.ok(gameHtml.includes(`data-control="${control}"`));
 }

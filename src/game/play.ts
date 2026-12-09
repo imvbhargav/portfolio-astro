@@ -39,6 +39,7 @@ class LanternlineGame extends HTMLElement {
     const abort = new AbortController();
     const options = { signal: abort.signal };
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const portrait = matchMedia('(pointer: coarse) and (orientation: portrait)');
     const pressed = new Set<string>();
     const touches = new Map<number, string>();
     let save = readProgress();
@@ -238,7 +239,7 @@ class LanternlineGame extends HTMLElement {
     proceed.addEventListener('click', restart, options);
     this.querySelector('[data-restart-game]')?.addEventListener('click', restart, options);
 
-    const paused = () => save.finished || !intro.hidden || !card.hidden || help.open || forge.open;
+    const paused = () => portrait.matches || save.finished || !intro.hidden || !card.hidden || help.open || forge.open;
     const forgeReady = () => foes.every(foe => foe.boss || foe.hp === 0);
     const runeButtons = [...this.querySelectorAll<HTMLButtonElement>('[data-select-rune]')];
     const chooseRune = (kind: Rune | undefined) => {
@@ -585,7 +586,7 @@ class LanternlineGame extends HTMLElement {
 
     const tick = (now: number) => {
       handle = undefined;
-      if (document.hidden) return;
+      if (document.hidden || portrait.matches) return;
       const dt = Math.min(.032, (now - (last || now)) / 1000);
       last = now;
       time += dt;
@@ -646,7 +647,7 @@ class LanternlineGame extends HTMLElement {
     if (save.finished) openEnding(false);
     else if (!save.started) showSlide();
     function syncVisibility() {
-      if (document.hidden) {
+      if (document.hidden || portrait.matches) {
         if (handle !== undefined) cancelAnimationFrame(handle);
         handle = undefined;
         last = 0;
@@ -658,6 +659,7 @@ class LanternlineGame extends HTMLElement {
     }
 
     document.addEventListener('visibilitychange', syncVisibility, options);
+    portrait.addEventListener('change', syncVisibility, options);
     syncVisibility();
     return () => {
       abort.abort();

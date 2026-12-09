@@ -2,13 +2,16 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import game from '../data/game.json';
 import { runeKinds, runes } from '../game/runes';
+import site from '../data/site.json';
 import { paths } from '../data/site';
 ---
 
 <SiteLayout page="game">
   <lanternline-game class="lanternline">
     <header class="lanternline-header">
-      <a class="lanternline-exit" href={paths.about}>Back to portfolio</a>
+      <a class="lanternline-home" href={paths.about} aria-label="Portfolio home">
+        <img class="lanternline-avatar" src={site.navigationAvatar} alt="" width="36" height="36" />
+      </a>
       <h1>{game.label}</h1>
       <button type="button" class="lanternline-help" data-open-help aria-label="How to play" aria-haspopup="dialog">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
@@ -25,7 +28,7 @@ import { paths } from '../data/site';
         <div><dt>Attack</dt><dd>J or X. Back strikes hit hardest, followed by jumping, standing, and running strikes.</dd></div>
         <div><dt>Charge the katana</dt><dd>On the roof, clear the guards and approach each rune altar.</dd></div>
       </dl>
-      <p>On touch screens, press up on the D-pad to jump and B to strike. Press both to jump and strike together. A fall restarts the current floor until you reach a rooftop altar. After that, you return to the latest altar with its original power balance and choose a new charge.</p>
+      <p>On touch screens, use the arrows to move, hold A to jump higher, and tap B to strike. Press A and B together for a jumping strike. A fall restarts the current floor until you reach a rooftop altar. After that, you return to the latest altar with its original power balance and choose a new charge.</p>
       <p>Guards drop power. Collect one rune on each of the lower floors. You can leave early, but the roof’s four wards draw on the same power supply.</p>
       <form method="dialog"><button>Close</button></form>
     </dialog>
@@ -77,18 +80,21 @@ import { paths } from '../data/site';
           <p data-result-text></p>
           <div class="ending-actions">
             <button type="button" data-proceed>Play again</button>
-            <a class="lanternline-secondary ending-link" href={paths.about}>Back to portfolio</a>
           </div>
         </div>
       </section>
     </section>
+    <p class="lanternline-rotate" role="status">Rotate your device to landscape to play.</p>
     <div class="lanternline-pad" role="group" aria-label="Touch controls">
       <div class="pad-move">
-        <button type="button" data-control="jump" aria-label="Jump"><span aria-hidden="true">▲</span></button>
         <button type="button" data-control="left" aria-label="Move left"><span aria-hidden="true">◀</span></button>
         <button type="button" data-control="right" aria-label="Move right"><span aria-hidden="true">▶</span></button>
       </div>
       <div class="pad-action">
+        <div class="pad-key">
+          <button type="button" data-control="jump" aria-label="Jump">A</button>
+          <span aria-hidden="true">Jump</span>
+        </div>
         <div class="pad-key">
           <button type="button" data-control="attack" aria-label="Strike">B</button>
           <span aria-hidden="true">Strike</span>
@@ -128,8 +134,8 @@ import { paths } from '../data/site';
   }
   .lanternline-header { inset-block-start: 0; display: grid; grid-template-columns: 1fr auto 1fr; padding-block: max(.55rem, env(safe-area-inset-top)) .55rem; border-bottom: 1px solid #54505d; }
   .lanternline-header h1 { font: 690 clamp(1.2rem, 3.2vw, 1.8rem)/1 var(--sans); letter-spacing: -.035em; }
-  .lanternline-exit { color: var(--accent); font-size: .875rem; text-underline-offset: .2em; }
-  .lanternline-exit:hover { text-decoration: underline; }
+  .lanternline-home { display: grid; place-items: center; justify-self: start; width: 2.75rem; height: 2.75rem; }
+  .lanternline-avatar { width: 2.25rem; height: 2.25rem; }
   .lanternline-help { display: grid; place-items: center; justify-self: end; width: 2.55rem; padding: 0; border-color: transparent; background: transparent; color: #e7d0c5; }
   .lanternline-help:hover { background: #35303d; }
   .lanternline-help svg { width: 1.55rem; height: 1.55rem; }
@@ -152,7 +158,7 @@ import { paths } from '../data/site';
   [data-notice] { max-width: min(30rem, 64vw); padding: .32rem .55rem; border: 1px solid #65535d; background: #22212cdd; color: #f4ddcf; font-size: .85rem; line-height: 1.3; }
   [data-notice]:empty { display: none; }
   .forge-actions { display: flex; align-items: center; gap: .55rem; }
-  .lanternline-pad { display: none; }
+  .lanternline-pad, .lanternline-rotate { display: none; }
   button { min-height: 2.55rem; padding: .3rem .7rem; border: 1px solid #b18bd2; border-radius: .55rem; background: var(--accent); color: #251431; font: 650 .875rem/1.2 var(--sans); cursor: pointer; }
   button:hover { background: #e8cfff; }
   button:disabled { opacity: .55; cursor: default; }
@@ -167,7 +173,6 @@ import { paths } from '../data/site';
   .lanternline-result p, .game-dialog p { color: #e1d6e6; line-height: 1.45; }
   .game-dialog form { margin-top: .7rem; }
   .ending-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
-  .ending-link { display: inline-flex; align-items: center; padding: .3rem .7rem; border: 1px solid #6d567f; border-radius: .55rem; font-size: .875rem; font-weight: 650; }
   .forge-actions form { margin: 0; }
   .game-dialog dl { display: grid; gap: .35rem; margin-block: .6rem; }
   .game-dialog dt { color: var(--accent); font-weight: 650; }
@@ -198,76 +203,53 @@ import { paths } from '../data/site';
   .forge-message:empty { display: none; }
   .forge-actions { flex-wrap: wrap; }
   @media (pointer: coarse), (max-width: 720px) {
-    .lanternline { --handheld-screen: 33.333%; }
-    .lanternline-stage { inset: 0 0 auto; height: var(--handheld-screen); }
-    .lanternline:has(:is([data-intro], [data-stage-card]):not([hidden])) .lanternline-stage { height: 100%; }
-    .lanternline[data-dawn] .lanternline-stage { height: 100%; }
-    .lanternline[data-dawn] .lanternline-pad { visibility: hidden; }
+    .lanternline { --touch-bar: calc(5.5rem + env(safe-area-inset-bottom)); }
+    .lanternline-stage { bottom: var(--touch-bar); }
+    .lanternline:has(:is([data-intro], [data-stage-card]):not([hidden])) .lanternline-stage,
+    .lanternline[data-dawn] .lanternline-stage { bottom: 0; }
+    .lanternline[data-dawn] .lanternline-pad,
     .lanternline:has([data-stage-card]:not([hidden])) .lanternline-pad { visibility: hidden; }
+    .lanternline-header { padding-block: max(.25rem, env(safe-area-inset-top)) .25rem; }
+    .lanternline-hud { inset-block-start: calc(env(safe-area-inset-top) + 3.2rem); }
     .lanternline-hud { display: grid; grid-template-columns: 1fr auto; gap: .3rem; }
     .hud-health { justify-self: start; }
     .hud-kit { grid-area: 1 / 2; }
     [data-notice] { grid-column: 1 / -1; justify-self: center; max-width: 85%; }
     .lanternline-pad {
-      --dpad-key: clamp(2.75rem, 10vw, 3.75rem);
-      --action-key: clamp(2.75rem, 13vw, 4.25rem);
+      --dpad-key: clamp(2.75rem, 8vw, 3.25rem);
       position: absolute;
-      inset: var(--handheld-screen) 0 0;
+      inset: auto 0 0;
+      height: var(--touch-bar);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: .75rem;
-      padding: 1rem max(1.1rem, env(safe-area-inset-left), env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom));
+      padding: .35rem max(1.1rem, env(safe-area-inset-right)) calc(.45rem + env(safe-area-inset-bottom)) max(1.1rem, env(safe-area-inset-left));
       border-top: 5px solid #12111a;
       background: linear-gradient(160deg, #393342, #272431 65%);
       box-shadow: inset 0 2px #716575;
       touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
-    .lanternline-pad::after {
-      content: "";
-      position: absolute;
-      inset: auto 1.4rem max(1rem, env(safe-area-inset-bottom)) auto;
-      width: 2.55rem;
-      height: 1.4rem;
-      border-radius: .25rem;
-      background: repeating-linear-gradient(0deg, #16141e 0 2px, transparent 2px 5px);
-      opacity: .65;
-      pointer-events: none;
-    }
-    .pad-move {
-      position: relative;
-      isolation: isolate;
-      display: grid;
-      grid-template: repeat(3, var(--dpad-key)) / repeat(3, var(--dpad-key));
-      flex: none;
-    }
-    .pad-move::before, .pad-move::after {
-      content: "";
-      z-index: -1;
-      border-radius: .45rem;
-      background: #1b1a25;
-      box-shadow: inset 0 2px #4d4857, 0 .25rem #100f16;
-    }
-    .pad-move::before { grid-area: 1 / 2 / 4 / 3; }
-    .pad-move::after { grid-area: 2 / 1 / 3 / 4; }
-    .lanternline-pad button { touch-action: none; user-select: none; }
+    .pad-move { display: grid; grid-template-columns: repeat(2, var(--dpad-key)); gap: .25rem; }
+    .lanternline-pad button { touch-action: none; }
     .pad-move button {
-      z-index: 1;
+      height: var(--dpad-key);
       padding: 0;
       border: 0;
       background: #23212d;
       color: #ded3e8;
       box-shadow: inset 0 2px #494353, 0 .25rem #100f16;
     }
-    .pad-move [data-control="left"] { grid-area: 2 / 1; border-radius: .4rem .12rem .12rem .4rem; }
-    .pad-move [data-control="right"] { grid-area: 2 / 3; border-radius: .12rem .4rem .4rem .12rem; }
-    .pad-move [data-control="jump"] { grid-area: 1 / 2; border-radius: .4rem .4rem .12rem .12rem; }
     .pad-move button:active { transform: translateY(2px); background: #514565; box-shadow: inset 0 1px #211929; }
     .pad-action { display: flex; align-items: center; gap: clamp(.35rem, 3vw, 1rem); }
     .pad-key { display: grid; justify-items: center; gap: .38rem; color: #dbccdf; font-size: .8rem; }
     .pad-key button {
-      width: var(--action-key);
-      height: var(--action-key);
+      width: var(--dpad-key);
+      height: var(--dpad-key);
       padding: 0;
       border: 1px solid #c699c0;
       border-radius: 50%;
@@ -278,7 +260,14 @@ import { paths } from '../data/site';
     }
     .pad-key button:active { transform: translateY(3px); box-shadow: inset 0 1px #684862, 0 .12rem #17131c; }
   }
-  @media (max-width: 610px) {
-    .lanternline-exit { font-size: .78rem; }
+  @media (pointer: coarse) and (orientation: portrait) {
+    .lanternline .lanternline-stage, .lanternline .lanternline-pad { display: none; }
+    .lanternline-rotate {
+      position: absolute;
+      inset: 4rem 1.25rem 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
   }
 </style>
