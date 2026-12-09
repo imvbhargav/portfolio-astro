@@ -80,6 +80,12 @@ npm run preview
 
 The public pages use 1200 × 630 JPEG share cards from [public/assets/social/](public/assets/social/). Set each page’s image path and alt text in [src/data/site.json](src/data/site.json) when replacing a card. The game and Gallery keep their scripts and content out of the public pages’ main bundles.
 
+## Install and use offline
+
+Open the production site over HTTPS or use `npm run preview` on localhost. In a supported browser, use its install command. On iPhone or iPad, open the site in Safari and choose **Share → Add to Home Screen**.
+
+After the first online visit finishes preparing the offline cache, all five routes, local assets, and the game work offline. The gallery page is available offline, while its Unsplash photos and external links need a connection. After a new build downloads, close all open portfolio tabs and app windows to let it take over on the next launch.
+
 ## Deploy to Netlify
 
 1. Import the repository in Netlify and select the production branch. Use the repository root as the base directory.

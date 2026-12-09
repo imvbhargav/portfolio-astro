@@ -57,6 +57,8 @@ const card = social && {
     )}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={content.favicon} type="image/png" sizes="64x64" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/assets/pwa/icon-180.png" sizes="180x180" />
     <link rel="preload" href="/assets/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin />
     {page === 'gallery' && <meta name="robots" content="noindex" />}
     <GalleryAccess guard={page === 'gallery'} />
@@ -86,6 +88,12 @@ const card = social && {
 
 <script>
   import { isPortraitRevealed, portraitRevealEvent } from '../data/portrait-access';
+
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch((error) => {
+      console.warn('Could not enable offline access.', error);
+    });
+  }
 
   function syncGameShortcut(root: Document) {
     const shortcut = root.querySelector<HTMLAnchorElement>('[data-portrait-game]');

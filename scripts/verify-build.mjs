@@ -42,6 +42,8 @@ for (const [route, file] of Object.entries(pages)) {
   const html = await read(file);
   assert.ok(html.startsWith('<!DOCTYPE html>'), `${route}: expected static HTML`);
   assert.ok(attribute(html, 'name', 'description'), `${route}: missing description`);
+  assert.equal(attribute(html, 'rel', 'manifest', 'href'), '/manifest.webmanifest');
+  assert.equal(attribute(html, 'rel', 'apple-touch-icon', 'sizes'), '180x180');
   const canonical = new URL(attribute(html, 'rel', 'canonical', 'href'));
   assert.equal(canonical.pathname, route, `${route}: wrong canonical path`);
   if (configuredSite) assert.equal(canonical.origin, new URL(configuredSite).origin);
@@ -85,4 +87,23 @@ for (const control of ['left', 'right', 'jump', 'attack']) {
 
 const headers = await read('_headers');
 assert.match(headers, /\/_astro\/\*\n\s+Cache-Control: public, max-age=31536000, immutable/);
-console.log(`Verified ${Object.keys(pages).length} static routes, local links and assets, ${projectFiles.length} projects, social previews, and Netlify caching.`);
+assert.match(headers, /\/sw\.js\n\s+Cache-Control: no-cache/);
+
+const manifest = JSON.parse(await read('manifest.webmanifest'));
+assert.equal(manifest.start_url, '/');
+assert.equal(manifest.scope, '/');
+assert.equal(manifest.display, 'standalone');
+const worker = await read('sw.js');
+const precache = JSON.parse(worker.match(/^const PRECACHE = (\[[\s\S]*?\]);/m)?.[1] ?? 'null');
+for (const route of [...Object.keys(pages), '/offline.html', '/manifest.webmanifest']) {
+  assert.ok(precache.includes(route), `Missing offline route ${route}`);
+}
+for (const [size, purpose] of [[192, 'any'], [512, 'any'], [512, 'maskable']]) {
+  const icon = manifest.icons.find((entry) => entry.sizes === `${size}x${size}` && entry.purpose === purpose);
+  assert.ok(icon && precache.includes(icon.src), `Missing ${size}px ${purpose} app icon`);
+  const png = await readFile(new URL(icon.src.slice(1), dist));
+  assert.equal(png.readUInt32BE(16), size);
+  assert.equal(png.readUInt32BE(20), size);
+}
+
+console.log(`Verified ${Object.keys(pages).length} static routes, local links and assets, ${projectFiles.length} projects, social previews, Netlify caching, and PWA output.`);
